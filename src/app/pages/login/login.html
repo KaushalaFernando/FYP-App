@@ -1,0 +1,55 @@
+<div class="main-outer">
+      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+      <div class="inner">
+        <div class="left">
+          <h1 class="welcome-topic">{{isLoginMode ? 'Welcome Back To Our Page' : 'Hello! Welcome Our New User'}}</h1>
+        </div>
+        <div class="right">
+          <h5 class="login-topic">Enter Your {{isLoginMode ? 'Login' : 'Registration'}} Details Here:</h5>
+
+          
+          <mat-form-field class="customInput">
+            <mat-label>Username/email</mat-label>
+            <input 
+              matInput
+              placeholder="pat@example.com"              
+              required
+              formControlName="email"             
+            >            
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input type="password" matInput required formControlName="password">
+          </mat-form-field>
+          
+          <div class="alert alert-danger p-2 d-flex" *ngIf="updateErrorMessage">
+            <mat-icon>info</mat-icon>
+            {{updateErrorMessage}}
+          </div>
+
+          <div class="align-items-center" *ngIf="isSubmissionInProgress">
+            <mat-spinner  [diameter]="22">
+
+            </mat-spinner>
+            {{isLoginMode ? 'Signing in....' : 'Signing-up....'}}
+          </div>
+          <br>
+          <input class="btn btn-primary auth-button" type="submit"           
+          value="{{isLoginMode ? 'Login' : 'Signup'}}">
+
+          
+          <button mat-raised-button class="google-button" (click)="onSignInWithGoogle()">
+            Sign-in with Google
+          </button>
+          
+
+          <p class="transfer">{{isLoginMode ? 'Do not Have an Account yet?' : 'Already have an account?'}} Click
+            <button class="app-toggle-button" type="button" (click)="onSwitchMode()">{{isLoginMode ? 'Register Here' : 'Login Here'}}</button> 
+          </p>
+        </div>
+
+
+      </div>
+      </form>
+    </div>

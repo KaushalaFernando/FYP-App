@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormsModule ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
